@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://j4gxquahksfk"]
+
+[ext_resource type="Script" uid="uid://d2xob3iaeicmj" path="res://zigzag_enemy.gd" id="1_ivlxk"]
+[ext_resource type="Texture2D" uid="uid://cf4hxkw5r0lfu" path="res://PNG/Enemies/enemyBlue3.png" id="2_vi0ub"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(91, 83)
+
+[node name="ZigzagEnemy" type="Area2D" unique_id=447397449 groups=["enemies"]]
+script = ExtResource("1_ivlxk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=112170001]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=323728346]
+texture = ExtResource("2_vi0ub")

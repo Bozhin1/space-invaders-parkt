@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d2hinvgd83j5r"]
+
+[ext_resource type="Texture2D" uid="uid://gauvhkwwuxri" path="res://PNG/playerShip1_red.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://d1mtsqb2klho8" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dchu11i3beg46" path="res://PNG/Effects/shield1.png" id="3_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(100, 75)
+
+[node name="player" type="Area2D" unique_id=1741549590 groups=["player"]]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1348357760]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1616246101]
+texture = ExtResource("1_4flbx")
+
+[node name="ShieldSprite" type="Sprite2D" parent="." unique_id=986053767]
+visible = false
+texture = ExtResource("3_i3pqv")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

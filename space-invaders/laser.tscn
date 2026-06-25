@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c83dr6paoj4gq"]
+
+[ext_resource type="Script" uid="uid://benuy186f4yc7" path="res://laser.gd" id="3_7vci3"]
+[ext_resource type="Texture2D" uid="uid://cbdxxcjijxxd1" path="res://PNG/Lasers/laserBlue01.png" id="3_xw5cg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1bvp3"]
+radius = 4.0
+height = 56.0
+
+[node name="Main" type="Node2D" unique_id=954002516]
+
+[node name="Laser" type="Area2D" parent="." unique_id=1991178006]
+script = ExtResource("3_7vci3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Laser" unique_id=2003007703]
+shape = SubResource("CapsuleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Laser" unique_id=840864268]
+texture = ExtResource("3_xw5cg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1882478589]
+
+[connection signal="area_entered" from="Laser" to="Laser" method="_on_area_entered"]

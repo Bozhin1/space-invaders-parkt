@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://csa27xq7oepkt"]
+
+[ext_resource type="PackedScene" uid="uid://d2hinvgd83j5r" path="res://player.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dbqxkao52jgdg" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c7bpenwc04pp1" path="res://Backgrounds/purple.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bk3r7vuylhryh" path="res://PNG/UI/playerLife1_red.png" id="4_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b27nqcrbqkxc" path="res://PNG/UI/numeralX.png" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://dfnwjfxswlssw" path="res://PNG/UI/numeral3.png" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://pnsa5c0xyrft" path="res://PNG/UI/numeral0.png" id="7_272bh"]
+
+[node name="Main" type="Node2D" unique_id=954002516 groups=["main_scene"]]
+script = ExtResource("1_h2yge")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1417958093]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=145339806]
+motion_mirroring = Vector2(0, 2000)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=429946980]
+texture_repeat = 2
+position = Vector2(3, 6)
+texture = ExtResource("2_lquwl")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1500, 2000)
+
+[node name="Player" parent="." unique_id=1741549590 instance=ExtResource("1_0xm2m")]
+position = Vector2(561, 564)
+
+[node name="Timer" type="Timer" parent="." unique_id=579055776]
+autostart = true
+
+[node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=94098160]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=773732069]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.5921569)
+
+[node name="Label" type="Label" parent="GameOverScreen" unique_id=204310202]
+offset_left = 456.0
+offset_top = 136.0
+offset_right = 686.0
+offset_bottom = 191.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "GAME OVER"
+
+[node name="Button" type="Button" parent="GameOverScreen" unique_id=254062270]
+offset_left = 464.0
+offset_top = 384.0
+offset_right = 677.0
+offset_bottom = 441.0
+theme_override_font_sizes/font_size = 35
+text = "Перезапуск"
+
+[node name="ScoreUI" type="HBoxContainer" parent="." unique_id=926051835]
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 142.0
+offset_bottom = 59.0
+
+[node name="Digit0" type="TextureRect" parent="ScoreUI" unique_id=1152005842]
+custom_minimum_size = Vector2(30, 40)
+layout_mode = 2
+texture = ExtResource("7_272bh")
+expand_mode = 1
+
+[node name="Digit1" type="TextureRect" parent="ScoreUI" unique_id=1498787483]
+custom_minimum_size = Vector2(30, 40)
+layout_mode = 2
+texture = ExtResource("7_272bh")
+expand_mode = 1
+
+[node name="Digit2" type="TextureRect" parent="ScoreUI" unique_id=226460173]
+custom_minimum_size = Vector2(30, 40)
+layout_mode = 2
+texture = ExtResource("7_272bh")
+expand_mode = 1
+
+[node name="Digit3" type="TextureRect" parent="ScoreUI" unique_id=707500077]
+custom_minimum_size = Vector2(30, 40)
+layout_mode = 2
+texture = ExtResource("7_272bh")
+expand_mode = 1
+
+[node name="LivesUI" type="HBoxContainer" parent="." unique_id=1829016304]
+offset_left = 13.0
+offset_top = 592.0
+offset_right = 343.0
+offset_bottom = 687.0
+scale = Vector2(0.4, 0.4)
+theme_override_constants/separation = 10
+
+[node name="ShipIcon" type="TextureRect" parent="LivesUI" unique_id=1218887076]
+layout_mode = 2
+texture = ExtResource("4_7mycd")
+expand_mode = 3
+
+[node name="X_icon" type="TextureRect" parent="LivesUI" unique_id=433582612]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("5_272bh")
+expand_mode = 2
+
+[node name="DigitIcon" type="TextureRect" parent="LivesUI" unique_id=872787902]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_5vw27")
+expand_mode = 2
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="GameOverScreen/Button" to="." method="_on_button_pressed"]

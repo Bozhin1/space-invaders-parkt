@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d0ein4hhqrooa"]
+
+[ext_resource type="Script" uid="uid://c1aarr363hrcx" path="res://asteroid.gd" id="1_p0ukn"]
+[ext_resource type="Texture2D" uid="uid://cn3dru0vcpokf" path="res://PNG/Meteors/meteorBrown_big1.png" id="1_u87q6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(91, 83)
+
+[node name="Asteroid" type="Area2D" unique_id=447397449 groups=["asteroids", "enemies"]]
+script = ExtResource("1_p0ukn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=112170001]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=323728346]
+texture = ExtResource("1_u87q6")

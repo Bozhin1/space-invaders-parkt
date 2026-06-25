@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bbagi5q55okur"]
+
+[ext_resource type="Script" uid="uid://bu287vy06op8c" path="res://menu.gd" id="1_lti8b"]
+[ext_resource type="Texture2D" uid="uid://c03eihtf1o1do" path="res://Backgrounds/black.png" id="2_ouk20"]
+
+[node name="MainMenu" type="Control" unique_id=642469628]
+layout_mode = 3
+anchor_right = 1.0220001
+anchor_bottom = 1.0
+offset_right = -1137.3441
+offset_bottom = -608.0
+script = ExtResource("1_lti8b")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=117594306]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1701588084]
+motion_mirroring = Vector2(0, 256)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=14766243]
+texture_repeat = 2
+scale = Vector2(2.058, 1)
+texture = ExtResource("2_ouk20")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1500, 2000)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1024877508]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 29.350002
+anchor_bottom = 16.125
+offset_top = 1.0
+offset_right = -22.000122
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.15294118, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1965631280]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 10.0
+anchor_top = 1.2625
+anchor_right = 19.35
+anchor_bottom = 3.6125
+offset_top = 13.5
+offset_bottom = -13.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "SPACE INVADERS"
+metadata/_edit_use_anchors_ = true
+
+[node name="StartButton" type="Button" parent="." unique_id=218186969]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 256.0
+offset_right = 704.0
+offset_bottom = 325.0
+theme_override_font_sizes/font_size = 35
+text = "ГРАТИ"
+
+[node name="ExitButton" type="Button" parent="." unique_id=176438393]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 13.275001
+anchor_top = 9.8
+anchor_right = 15.800001
+anchor_bottom = 11.000001
+offset_left = -3.0
+offset_right = -12.000061
+offset_bottom = -3.0000305
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
+text = "ВИХІД"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

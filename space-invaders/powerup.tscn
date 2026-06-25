@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://svb0l3spstrl"]
+
+[ext_resource type="Texture2D" uid="uid://bvio4m2grk76f" path="res://PNG/Power-ups/shield_bronze.png" id="1_vcqqu"]
+[ext_resource type="Script" uid="uid://dmw06yrrg3i0u" path="res://powerup.gd" id="1_wh0le"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wh0le"]
+radius = 24.020824
+
+[node name="Powerup" type="Area2D" unique_id=1779114173 groups=["powerups"]]
+script = ExtResource("1_wh0le")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642508702]
+shape = SubResource("CircleShape2D_wh0le")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=40519202]
+texture = ExtResource("1_vcqqu")
